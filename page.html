@@ -1,0 +1,4541 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+
+<meta
+    name="theme-color"
+    content="#120711"
+>
+
+<title>
+    Our Forever Story ❤️
+</title>
+
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+
+    background: #080308;
+
+    color: white;
+
+    font-family:
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+
+    overflow-x: hidden;
+}
+
+body.locked {
+    overflow: hidden;
+}
+
+
+:root {
+
+    --pink: #ff4f91;
+
+    --pink-light: #ff9fc5;
+
+    --pink-soft: #ffd6e5;
+
+    --dark: #090309;
+
+}
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+section {
+
+    min-height: 100vh;
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding:
+        100px 20px;
+
+    overflow: hidden;
+}
+
+
+.container {
+
+    width: 100%;
+
+    max-width: 1150px;
+
+    margin: auto;
+
+    position: relative;
+
+    z-index: 10;
+
+    text-align: center;
+}
+
+
+.small {
+
+    font-size: 13px;
+
+    letter-spacing: 5px;
+
+    text-transform: uppercase;
+
+    color: #ffb7d0;
+
+    margin-bottom: 20px;
+}
+
+
+h1 {
+
+    font-size:
+        clamp(
+            55px,
+            12vw,
+            135px
+        );
+
+    line-height: .9;
+
+    letter-spacing: -6px;
+
+    text-shadow:
+
+        0 0 15px var(--pink),
+
+        0 0 40px var(--pink),
+
+        0 0 100px #ff1d70;
+}
+
+
+h2 {
+
+    font-size:
+        clamp(
+            38px,
+            7vw,
+            80px
+        );
+
+    line-height: 1;
+
+    margin-bottom: 25px;
+
+    color: #ffe5ee;
+
+    text-shadow:
+        0 0 30px #ff4f91;
+}
+
+
+h3 {
+
+    color: #ffe0eb;
+
+    margin-bottom: 10px;
+}
+
+
+p {
+
+    font-size:
+        clamp(
+            16px,
+            2vw,
+            21px
+        );
+
+    line-height: 1.8;
+}
+
+
+.pink {
+    color: #ff9fc5;
+}
+
+
+/* =========================================================
+   CINEMATIC OPENING
+========================================================= */
+
+#opening {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99999;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #9a326e,
+            #350d35 40%,
+            #080208 100%
+        );
+
+    transition:
+        opacity 1.5s ease,
+        visibility 1.5s ease;
+}
+
+
+#opening.hide {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    pointer-events: none;
+}
+
+
+.opening-content {
+
+    max-width: 700px;
+
+    padding: 30px;
+
+    text-align: center;
+
+    animation:
+        openingFloat 4s
+        ease-in-out
+        infinite;
+}
+
+
+@keyframes openingFloat {
+
+    50% {
+        transform:
+            translateY(-15px);
+    }
+}
+
+
+.opening-heart {
+
+    font-size:
+        clamp(
+            90px,
+            18vw,
+            170px
+        );
+
+    animation:
+        heartbeat 1.4s
+        infinite;
+}
+
+
+@keyframes heartbeat {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+
+.enter-btn {
+
+    margin-top: 35px;
+
+    padding:
+        18px 40px;
+
+    border: none;
+
+    border-radius: 100px;
+
+    color: white;
+
+    background:
+
+        linear-gradient(
+            45deg,
+            #ff337d,
+            #ff91b9
+        );
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 30px #ff4f9188;
+
+    transition: .4s;
+}
+
+
+.enter-btn:hover {
+
+    transform:
+        scale(1.1);
+
+    box-shadow:
+        0 0 70px #ff4f91;
+}
+
+
+/* =========================================================
+   MUSIC BUTTON
+========================================================= */
+
+.music {
+
+    position: fixed;
+
+    right: 20px;
+
+    top: 20px;
+
+    z-index: 9000;
+
+    padding:
+        12px 18px;
+
+    border:
+        1px solid #ffffff33;
+
+    border-radius: 100px;
+
+    color: white;
+
+    background:
+        rgba(15,5,15,.7);
+
+    backdrop-filter:
+        blur(15px);
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+.star {
+
+    position: fixed;
+
+    width: 3px;
+
+    height: 3px;
+
+    border-radius: 50%;
+
+    background: white;
+
+    opacity: .7;
+
+    z-index: 1;
+
+    pointer-events: none;
+
+    animation:
+        starFloat linear infinite;
+}
+
+
+@keyframes starFloat {
+
+    from {
+
+        transform:
+            translateY(110vh);
+
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .8;
+    }
+
+    80% {
+        opacity: .8;
+    }
+
+    to {
+
+        transform:
+            translateY(-10vh);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   FLOATING HEARTS
+========================================================= */
+
+.floating-heart {
+
+    position: fixed;
+
+    bottom: -50px;
+
+    z-index: 100;
+
+    pointer-events: none;
+
+    animation:
+        heartFloat linear forwards;
+}
+
+
+@keyframes heartFloat {
+
+    from {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 1;
+    }
+
+    to {
+
+        transform:
+            translateY(-115vh)
+            rotate(30deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    background:
+
+        radial-gradient(
+            circle at 50% 80%,
+            #ff4f9166,
+            transparent 25%
+        ),
+
+        linear-gradient(
+            #07030a,
+            #240b2c,
+            #67294e
+        );
+}
+
+
+.moon {
+
+    position: absolute;
+
+    width:
+        clamp(
+            90px,
+            15vw,
+            180px
+        );
+
+    height:
+        clamp(
+            90px,
+            15vw,
+            180px
+        );
+
+    border-radius: 50%;
+
+    background: #fff1d4;
+
+    right: 10%;
+
+    top: 10%;
+
+    box-shadow:
+        0 0 70px #fff0bd88;
+}
+
+
+.moon::after {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    border-radius: 50%;
+
+    background: #240b2c;
+
+    transform:
+        translate(
+            35px,
+            -10px
+        );
+}
+
+
+/* =========================================================
+   PANDA COUPLE
+========================================================= */
+
+.panda-stage {
+
+    width:
+        min(650px,95vw);
+
+    height: 330px;
+
+    position: relative;
+
+    margin:
+        40px auto;
+}
+
+
+.panda {
+
+    position: absolute;
+
+    bottom: 10px;
+
+    width: 155px;
+
+    height: 170px;
+
+    background: #f7f7f7;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    z-index: 5;
+}
+
+
+.panda::before,
+.panda::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 55px;
+
+    height: 55px;
+
+    border-radius: 50%;
+
+    background: #111;
+
+    top: -22px;
+}
+
+
+.panda::before {
+    left: 5px;
+}
+
+
+.panda::after {
+    right: 5px;
+}
+
+
+.panda-eye {
+
+    position: absolute;
+
+    width: 32px;
+
+    height: 42px;
+
+    background: #111;
+
+    border-radius: 50%;
+
+    top: 50px;
+
+    transform:
+        rotate(-25deg);
+}
+
+
+.panda-eye.left {
+    left: 25px;
+}
+
+
+.panda-eye.right {
+
+    right: 25px;
+
+    transform:
+        rotate(25deg);
+}
+
+
+.panda-eye::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 8px;
+
+    height: 8px;
+
+    background: white;
+
+    border-radius: 50%;
+
+    top: 9px;
+
+    left: 8px;
+}
+
+
+.panda-nose {
+
+    position: absolute;
+
+    top: 91px;
+
+    left: 67px;
+
+    width: 20px;
+
+    height: 15px;
+
+    background: #111;
+
+    border-radius: 50%;
+}
+
+
+.panda-mouth {
+
+    position: absolute;
+
+    top: 105px;
+
+    left: 64px;
+
+    width: 27px;
+
+    height: 15px;
+
+    border-bottom:
+        3px solid #111;
+
+    border-radius: 50%;
+}
+
+
+.panda-blush {
+
+    position: absolute;
+
+    width: 30px;
+
+    height: 15px;
+
+    border-radius: 50%;
+
+    background: #ff789b88;
+
+    top: 90px;
+}
+
+
+.panda-blush.left {
+    left: 10px;
+}
+
+
+.panda-blush.right {
+    right: 10px;
+}
+
+
+.panda-belly {
+
+    position: absolute;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    bottom: 22px;
+
+    font-size: 35px;
+}
+
+
+.panda1 {
+
+    left: 70px;
+
+    animation:
+        pandaWalk1 3s
+        ease forwards;
+}
+
+
+.panda2 {
+
+    right: 70px;
+
+    animation:
+        pandaWalk2 3s
+        ease forwards;
+}
+
+
+@keyframes pandaWalk1 {
+
+    0% {
+
+        transform:
+            translateX(-500px)
+            rotate(-10deg);
+    }
+
+    70% {
+
+        transform:
+            translateX(30px)
+            rotate(5deg);
+    }
+
+    100% {
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+@keyframes pandaWalk2 {
+
+    0% {
+
+        transform:
+            translateX(500px)
+            rotate(10deg);
+    }
+
+    70% {
+
+        transform:
+            translateX(-30px)
+            rotate(-5deg);
+    }
+
+    100% {
+
+        transform:
+            translateX(0);
+    }
+}
+
+
+.panda-heart {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 100px;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 65px;
+
+    animation:
+        heartPop 3s infinite;
+}
+
+
+@keyframes heartPop {
+
+    0%,
+    40% {
+
+        opacity: 0;
+
+        transform:
+            translateX(-50%)
+            scale(.2);
+    }
+
+    60% {
+
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            scale(1.3);
+    }
+
+    75% {
+
+        opacity: 1;
+
+        transform:
+            translateX(-50%)
+            scale(1);
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   GLASS CARD
+========================================================= */
+
+.glass {
+
+    padding: 45px;
+
+    border:
+        1px solid #ffffff26;
+
+    border-radius: 35px;
+
+    background:
+        rgba(
+            255,
+            255,
+            255,
+            .07
+        );
+
+    backdrop-filter:
+        blur(20px);
+
+    box-shadow:
+        0 30px 100px #0007;
+}
+
+
+/* =========================================================
+   STORY
+========================================================= */
+
+.story {
+
+    background:
+
+        linear-gradient(
+            #170817,
+            #32102d
+        );
+}
+
+
+.story-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap: 20px;
+
+    margin-top: 40px;
+}
+
+
+.story-card {
+
+    padding: 30px 20px;
+
+    border-radius: 28px;
+
+    background: #ffffff08;
+
+    border:
+        1px solid #ffffff12;
+
+    transition: .4s;
+}
+
+
+.story-card:hover {
+
+    transform:
+        translateY(-12px)
+        scale(1.02);
+
+    background:
+        #ff4f9114;
+
+    box-shadow:
+        0 25px 50px #0007;
+}
+
+
+.story-icon {
+
+    font-size: 55px;
+
+    margin-bottom: 15px;
+}
+
+
+/* =========================================================
+   MEMORIES
+========================================================= */
+
+.memories {
+
+    background: #0b040d;
+}
+
+
+/* =========================================================
+   PHOTO GRID
+========================================================= */
+
+.photo-grid {
+
+    margin-top: 50px;
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(12,1fr);
+
+    grid-auto-flow: dense;
+
+    gap: 18px;
+}
+
+
+/* Horizontal */
+
+.photo-card.horizontal {
+
+    grid-column:
+        span 4;
+
+    aspect-ratio:
+        16 / 10;
+}
+
+
+/* Vertical */
+
+.photo-card.vertical {
+
+    grid-column:
+        span 4;
+
+    aspect-ratio:
+        4 / 5;
+}
+
+
+.photo-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    border-radius: 24px;
+
+    border:
+        1px solid #ffffff20;
+
+    background: #ffffff08;
+
+    cursor: pointer;
+
+    transition:
+        transform .5s ease,
+        box-shadow .5s ease;
+}
+
+
+.photo-card img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+
+    transition:
+        transform 1s ease;
+}
+
+
+.photo-card:hover {
+
+    transform:
+        translateY(-10px)
+        scale(1.02);
+
+    box-shadow:
+        0 25px 60px #ff4f9166;
+}
+
+
+.photo-card:hover img {
+
+    transform:
+        scale(1.08);
+}
+
+
+.photo-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 2;
+
+    background:
+
+        linear-gradient(
+            to top,
+            rgba(0,0,0,.6),
+            transparent 50%
+        );
+
+    opacity: .8;
+
+    pointer-events: none;
+}
+
+
+.photo-card::after {
+
+    content: "❤️";
+
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 3;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 45px;
+
+    background:
+        rgba(
+            255,
+            79,
+            145,
+            .15
+        );
+
+    opacity: 0;
+
+    transition: .4s;
+
+    pointer-events: none;
+}
+
+
+.photo-card:hover::after {
+
+    opacity: 1;
+}
+
+
+.photo-number {
+
+    position: absolute;
+
+    left: 15px;
+
+    bottom: 12px;
+
+    z-index: 5;
+
+    color: white;
+
+    font-size: 13px;
+
+    letter-spacing: 2px;
+
+    text-shadow:
+        0 2px 10px black;
+}
+
+
+/* =========================================================
+   PHOTO VIEWER
+========================================================= */
+
+#photoViewer {
+
+    position: fixed;
+
+    inset: 0;
+
+    z-index: 99998;
+
+    display: none;
+
+    align-items: center;
+
+    justify-content: center;
+
+    padding: 20px;
+
+    background:
+        rgba(0,0,0,.92);
+
+    backdrop-filter:
+        blur(15px);
+}
+
+
+#photoViewer img {
+
+    max-width: 95vw;
+
+    max-height: 90vh;
+
+    object-fit: contain;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 0 100px #ff4f9166;
+
+    animation:
+        viewerOpen .5s ease;
+}
+
+
+@keyframes viewerOpen {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            scale(.8);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            scale(1);
+    }
+}
+
+
+.close-photo {
+
+    position: absolute;
+
+    right: 30px;
+
+    top: 20px;
+
+    z-index: 10;
+
+    font-size: 45px;
+
+    cursor: pointer;
+
+    color: white;
+}
+
+
+/* =========================================================
+   LOVE LETTER
+========================================================= */
+
+.letter {
+
+    background:
+
+        radial-gradient(
+            circle,
+            #ff4f9133,
+            transparent 40%
+        ),
+
+        #290b22;
+}
+
+
+.letter-paper {
+
+    width: 100%;
+
+    max-width: 850px;
+
+    margin:
+        40px auto 0;
+
+    padding: 50px;
+
+    text-align: left;
+
+    color: #5d3043;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #fffdf1,
+            #ffe7d4
+        );
+
+    border-radius: 15px;
+
+    box-shadow:
+        0 40px 100px #000a;
+
+    font-family:
+        Georgia,
+        "Times New Roman",
+        serif;
+
+    min-height: 500px;
+
+    position: relative;
+}
+
+
+.letter-paper::before {
+
+    content: "♥";
+
+    position: absolute;
+
+    top: 20px;
+
+    right: 30px;
+
+    color: #ff6d9f;
+
+    font-size: 35px;
+
+    opacity: .7;
+}
+
+
+#letterText {
+
+    white-space: pre-wrap;
+
+    word-wrap: break-word;
+
+    font-size: 20px;
+
+    line-height: 2;
+
+    min-height: 380px;
+}
+
+
+#letterText::after {
+
+    content: "|";
+
+    color: #ff4f91;
+
+    animation:
+        cursorBlink .7s infinite;
+}
+
+
+@keyframes cursorBlink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
+
+
+/* =========================================================
+   WORLD
+========================================================= */
+
+.world {
+
+    background:
+
+        linear-gradient(
+            #080612,
+            #101b35,
+            #1d3856
+        );
+}
+
+
+.world-map {
+
+    position: relative;
+
+    width:
+        min(1000px,95vw);
+
+    height: 500px;
+
+    margin:
+        50px auto;
+
+    border-radius: 50%;
+
+    background:
+
+        radial-gradient(
+            ellipse,
+            #194e76,
+            #07111f
+        );
+
+    box-shadow:
+        0 0 100px #1a9ddd44;
+
+    overflow: hidden;
+}
+
+
+.map-line {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 1px;
+
+    background: #ffffff12;
+
+    left: 0;
+}
+
+
+.line1 {
+    top: 25%;
+}
+
+
+.line2 {
+    top: 50%;
+}
+
+
+.line3 {
+    top: 75%;
+}
+
+
+.travel-route {
+
+    position: absolute;
+
+    width: 70%;
+
+    height: 55%;
+
+    left: 15%;
+
+    top: 22%;
+
+    border-top:
+        2px dashed #ff8bb4;
+
+    border-radius: 50%;
+
+    transform:
+        rotate(8deg);
+
+    filter:
+        drop-shadow(
+            0 0 8px #ff4f91
+        );
+}
+
+
+.plane {
+
+    position: absolute;
+
+    font-size: 40px;
+
+    left: 15%;
+
+    top: 45%;
+
+    animation:
+        planeTravel 9s
+        ease-in-out infinite;
+}
+
+
+@keyframes planeTravel {
+
+    0% {
+
+        left: 15%;
+
+        top: 55%;
+
+        transform:
+            rotate(10deg);
+    }
+
+    25% {
+
+        left: 35%;
+
+        top: 25%;
+
+        transform:
+            rotate(-10deg);
+    }
+
+    50% {
+
+        left: 55%;
+
+        top: 45%;
+
+        transform:
+            rotate(15deg);
+    }
+
+    75% {
+
+        left: 75%;
+
+        top: 30%;
+
+        transform:
+            rotate(-10deg);
+    }
+
+    100% {
+
+        left: 90%;
+
+        top: 55%;
+
+        transform:
+            rotate(10deg);
+    }
+}
+
+
+.destination {
+
+    position: absolute;
+
+    font-size: 30px;
+
+    animation:
+        destinationPulse 2s infinite;
+}
+
+
+@keyframes destinationPulse {
+
+    50% {
+
+        transform:
+            scale(1.3);
+
+        filter:
+            drop-shadow(
+                0 0 15px #ff4f91
+            );
+    }
+}
+
+
+.paris {
+    left: 28%;
+    top: 30%;
+}
+
+
+.switzerland {
+    left: 43%;
+    top: 20%;
+}
+
+
+.japan {
+    right: 16%;
+    top: 32%;
+}
+
+
+.maldives {
+    left: 58%;
+    bottom: 20%;
+}
+
+
+.santorini {
+    left: 20%;
+    bottom: 20%;
+}
+
+
+.newyork {
+    left: 8%;
+    top: 40%;
+}
+
+
+/* =========================================================
+   FUTURE FAMILY
+========================================================= */
+
+.future {
+
+    background:
+
+        radial-gradient(
+            circle at center,
+            #ff4f9144,
+            transparent 45%
+        ),
+
+        linear-gradient(
+            #190817,
+            #42112e
+        );
+}
+
+
+.family-stage {
+
+    position: relative;
+
+    width:
+        min(700px,95vw);
+
+    height: 400px;
+
+    margin:
+        50px auto;
+}
+
+
+.parent {
+
+    position: absolute;
+
+    width: 150px;
+
+    height: 170px;
+
+    background: #f7f7f7;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    bottom: 30px;
+}
+
+
+.parent.left {
+    left: 130px;
+}
+
+
+.parent.right {
+    right: 130px;
+}
+
+
+.parent::before,
+.parent::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 55px;
+
+    height: 55px;
+
+    background: #111;
+
+    border-radius: 50%;
+
+    top: -20px;
+}
+
+
+.parent::before {
+    left: 5px;
+}
+
+
+.parent::after {
+    right: 5px;
+}
+
+
+.babies {
+
+    position: absolute;
+
+    left: 50%;
+
+    bottom: 20px;
+
+    transform:
+        translateX(-50%);
+
+    display: flex;
+
+    gap: 20px;
+
+    align-items: end;
+}
+
+
+.baby {
+
+    width: 95px;
+
+    height: 105px;
+
+    background: white;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    position: relative;
+
+    animation:
+        babyBounce 2s
+        infinite alternate;
+}
+
+
+.baby:nth-child(2) {
+    animation-delay: .5s;
+}
+
+
+@keyframes babyBounce {
+
+    to {
+
+        transform:
+            translateY(-20px)
+            rotate(3deg);
+    }
+}
+
+
+.baby::before,
+.baby::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 35px;
+
+    height: 35px;
+
+    border-radius: 50%;
+
+    background: #111;
+
+    top: -12px;
+}
+
+
+.baby::before {
+    left: 2px;
+}
+
+
+.baby::after {
+    right: 2px;
+}
+
+
+.baby-eyes {
+
+    position: absolute;
+
+    top: 35px;
+
+    left: 25px;
+
+    right: 25px;
+
+    height: 20px;
+
+    background:
+
+        radial-gradient(
+            circle,
+            #111 5px,
+            transparent 6px
+        );
+
+    background-size:
+        35px 20px;
+
+    background-repeat:
+        no-repeat;
+}
+
+
+.baby-heart {
+
+    position: absolute;
+
+    top: 55px;
+
+    left: 50%;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 25px;
+}
+
+
+/* =========================================================
+   FUTURE TIMELINE
+========================================================= */
+
+.future-timeline {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.future-box {
+
+    padding: 25px 15px;
+
+    background: #ffffff09;
+
+    border:
+        1px solid #ffffff15;
+
+    border-radius: 20px;
+
+    transition: .4s;
+}
+
+
+.future-box:hover {
+
+    transform:
+        translateY(-10px);
+
+    background:
+        #ff4f9114;
+}
+
+
+/* =========================================================
+   KISS
+========================================================= */
+
+.kiss {
+
+    background:
+
+        radial-gradient(
+            circle,
+            #ff4f9166,
+            transparent 35%
+        ),
+
+        #260b22;
+}
+
+
+.kiss-pandas {
+
+    position: relative;
+
+    width:
+        min(600px,95vw);
+
+    height: 320px;
+
+    margin:
+        40px auto;
+}
+
+
+.kiss-panda {
+
+    position: absolute;
+
+    width: 150px;
+
+    height: 165px;
+
+    background: white;
+
+    border-radius:
+        50% 50% 45% 45%;
+
+    bottom: 20px;
+}
+
+
+.kiss-panda.left {
+
+    left: 60px;
+
+    animation:
+        kissLeft 2s
+        ease-in-out
+        infinite alternate;
+}
+
+
+.kiss-panda.right {
+
+    right: 60px;
+
+    animation:
+        kissRight 2s
+        ease-in-out
+        infinite alternate;
+}
+
+
+@keyframes kissLeft {
+
+    to {
+        transform:
+            translateX(60px);
+    }
+}
+
+
+@keyframes kissRight {
+
+    to {
+        transform:
+            translateX(-60px);
+    }
+}
+
+
+.kiss-heart {
+
+    position: absolute;
+
+    left: 50%;
+
+    top: 55px;
+
+    transform:
+        translateX(-50%);
+
+    font-size: 65px;
+
+    animation:
+        kissHeart 1s infinite;
+}
+
+
+@keyframes kissHeart {
+
+    50% {
+
+        transform:
+            translateX(-50%)
+            scale(1.3);
+    }
+}
+
+
+/* =========================================================
+   PROMISE
+========================================================= */
+
+.promise {
+
+    background:
+
+        linear-gradient(
+            135deg,
+            #100510,
+            #53123d,
+            #100510
+        );
+}
+
+
+.promise-card {
+
+    max-width: 850px;
+
+    margin: auto;
+
+    padding:
+        50px 30px;
+
+    background: #ffffff09;
+
+    border:
+        1px solid #ffffff15;
+
+    border-radius: 35px;
+
+    backdrop-filter:
+        blur(20px);
+}
+
+
+.promise-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+
+.promise-item {
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: #ffffff08;
+
+    border:
+        1px solid #ffffff10;
+}
+
+
+/* =========================================================
+   FINAL
+========================================================= */
+
+.final {
+
+    background:
+
+        radial-gradient(
+            circle,
+            #ff4f91cc,
+            transparent 35%
+        ),
+
+        #090309;
+}
+
+
+.ring {
+
+    font-size:
+        clamp(
+            90px,
+            18vw,
+            170px
+        );
+
+    animation:
+        ringFloat 2s infinite;
+}
+
+
+@keyframes ringFloat {
+
+    0%,
+    100% {
+
+        transform:
+            scale(1)
+            rotate(0);
+    }
+
+    50% {
+
+        transform:
+            scale(1.2)
+            rotate(8deg);
+
+        filter:
+            drop-shadow(
+                0 0 40px #ff4f91
+            );
+    }
+}
+
+
+.final h2 {
+
+    font-size:
+        clamp(
+            42px,
+            9vw,
+            95px
+        );
+}
+
+
+.buttons {
+
+    display: flex;
+
+    justify-content: center;
+
+    gap: 20px;
+
+    flex-wrap: wrap;
+
+    margin-top: 40px;
+}
+
+
+.yes {
+
+    border: none;
+
+    padding:
+        18px 35px;
+
+    border-radius: 100px;
+
+    color: white;
+
+    background:
+
+        linear-gradient(
+            45deg,
+            #ff347d,
+            #ff93bb
+        );
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 0 30px #ff4f9188;
+
+    transition: .3s;
+}
+
+
+.yes:hover {
+
+    transform:
+        scale(1.1);
+
+    box-shadow:
+        0 0 70px #ff4f91;
+}
+
+
+#yesMessage {
+
+    display: none;
+
+    margin-top: 50px;
+
+    animation:
+        celebration 1s ease;
+}
+
+
+@keyframes celebration {
+
+    from {
+
+        transform:
+            scale(.2);
+
+        opacity: 0;
+    }
+
+    to {
+
+        transform:
+            scale(1);
+
+        opacity: 1;
+    }
+}
+
+
+.celebrate {
+
+    font-size:
+        clamp(
+            38px,
+            8vw,
+            80px
+        );
+
+    color: #ffd9e8;
+
+    text-shadow:
+        0 0 40px #ff4f91;
+}
+
+
+/* =========================================================
+   SCROLL REVEAL
+========================================================= */
+
+.reveal {
+
+    opacity: 0;
+
+    transform:
+        translateY(70px);
+
+    transition:
+        1s ease;
+}
+
+
+.reveal.show {
+
+    opacity: 1;
+
+    transform:
+        translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:800px) {
+
+    section {
+        padding:
+            80px 15px;
+    }
+
+
+    .glass {
+        padding: 30px 18px;
+    }
+
+
+    .story-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .photo-grid {
+
+        grid-template-columns:
+            repeat(2,1fr);
+
+        gap: 10px;
+    }
+
+
+    .photo-card.horizontal,
+    .photo-card.vertical {
+
+        grid-column:
+            span 1;
+    }
+
+
+    .photo-card.horizontal {
+
+        aspect-ratio:
+            16 / 10;
+    }
+
+
+    .photo-card.vertical {
+
+        aspect-ratio:
+            4 / 5;
+    }
+
+
+    .future-timeline {
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+
+    .promise-grid {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .world-map {
+
+        height: 350px;
+    }
+
+
+    .panda-stage {
+
+        height: 280px;
+    }
+
+
+    .panda {
+
+        width: 120px;
+
+        height: 140px;
+    }
+
+
+    .panda1 {
+        left: 20px;
+    }
+
+
+    .panda2 {
+        right: 20px;
+    }
+
+
+    .family-stage {
+
+        height: 350px;
+    }
+
+
+    .parent.left {
+        left: 30px;
+    }
+
+
+    .parent.right {
+        right: 30px;
+    }
+
+
+    .kiss-panda.left {
+        left: 10px;
+    }
+
+
+    .kiss-panda.right {
+        right: 10px;
+    }
+
+
+    .letter-paper {
+
+        padding:
+            35px 20px;
+    }
+
+
+    #letterText {
+
+        font-size: 17px;
+
+        line-height: 1.9;
+    }
+}
+
+
+@media(max-width:450px) {
+
+    .photo-grid {
+        gap: 8px;
+    }
+
+
+    .future-timeline {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .music {
+
+        font-size: 12px;
+
+        padding:
+            10px 12px;
+    }
+
+
+    .photo-number {
+
+        font-size: 10px;
+
+        left: 8px;
+
+        bottom: 7px;
+    }
+}
+
+</style>
+
+</head>
+
+
+<body class="locked">
+
+
+<!-- =========================================================
+     CINEMATIC OPENING
+========================================================= -->
+
+<div id="opening">
+
+    <div class="opening-content">
+
+        <div class="opening-heart">
+            ❤️
+        </div>
+
+        <p class="small">
+            A story written for you
+        </p>
+
+        <h2>
+            Our Forever Begins Here
+        </h2>
+
+        <p>
+            Two hearts.
+            One crazy beautiful journey.
+            And hopefully...
+            forever.
+        </p>
+
+        <button
+            class="enter-btn"
+            onclick="startStory()">
+
+            ✨ Enter Our Love Story ✨
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =========================================================
+     MUSIC
+========================================================= -->
+
+<audio id="music" loop>
+    <source src="Bairan.mp3" type="audio/mpeg">
+</audio>
+
+
+<button
+    class="music"
+    id="musicButton"
+    onclick="toggleMusic()">
+
+    🎵 Our Song
+
+</button>
+
+
+<!-- =========================================================
+     PHOTO VIEWER
+========================================================= -->
+
+<div
+    id="photoViewer"
+    onclick="closePhoto()">
+
+    <span
+        class="close-photo">
+
+        ×
+
+    </span>
+
+    <img
+        id="viewerImage"
+        src=""
+        alt="Our beautiful memory">
+
+</div>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero">
+
+    <div class="moon"></div>
+
+    <div class="container">
+
+        <p class="small">
+            Our little universe
+        </p>
+
+        <h1>
+
+            You
+
+            <br>
+
+            & Me
+
+        </h1>
+
+        <p>
+
+            In a world full of billions of people...
+
+            <br>
+
+            somehow,
+
+            <span class="pink">
+                I found you.
+            </span>
+
+            ❤️
+
+        </p>
+
+
+        <div class="panda-stage">
+
+
+            <div class="panda panda1">
+
+                <span class="panda-eye left"></span>
+
+                <span class="panda-eye right"></span>
+
+                <span class="panda-nose"></span>
+
+                <span class="panda-mouth"></span>
+
+                <span class="panda-blush left"></span>
+
+                <span class="panda-blush right"></span>
+
+                <span class="panda-belly">
+                    🎀
+                </span>
+
+            </div>
+
+
+            <div class="panda panda2">
+
+                <span class="panda-eye left"></span>
+
+                <span class="panda-eye right"></span>
+
+                <span class="panda-nose"></span>
+
+                <span class="panda-mouth"></span>
+
+                <span class="panda-blush left"></span>
+
+                <span class="panda-blush right"></span>
+
+                <span class="panda-belly">
+                    💙
+                </span>
+
+            </div>
+
+
+            <div class="panda-heart">
+                💕
+            </div>
+
+        </div>
+
+
+        <p>
+
+            And this...
+
+            <br>
+
+            is our little universe.
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     STORY
+========================================================= -->
+
+<section class="story">
+
+    <div class="container reveal">
+
+        <p class="small">
+            How it all began
+        </p>
+
+        <h2>
+            How We Became Us 🌸
+        </h2>
+
+
+        <div class="glass">
+
+            <p>
+
+                Maybe it was luck.
+
+                <br>
+
+                Maybe it was timing.
+
+                <br>
+
+                Maybe the universe
+                quietly pushed us together.
+
+                <br><br>
+
+                Whatever it was...
+
+                I'm grateful for it.
+
+            </p>
+
+
+            <div class="story-grid">
+
+
+                <div class="story-card">
+
+                    <div class="story-icon">
+                        🌷
+                    </div>
+
+                    <h3>
+                        The First Hello
+                    </h3>
+
+                    <p>
+                        The moment
+                        everything began.
+                    </p>
+
+                </div>
+
+
+                <div class="story-card">
+
+                    <div class="story-icon">
+                        💬
+                    </div>
+
+                    <h3>
+                        Endless Talks
+                    </h3>
+
+                    <p>
+                        Somehow we
+                        never run out
+                        of things to say.
+                    </p>
+
+                </div>
+
+
+                <div class="story-card">
+
+                    <div class="story-icon">
+                        ❤️
+                    </div>
+
+                    <h3>
+                        Falling
+                    </h3>
+
+                    <p>
+                        Somewhere along
+                        the way,
+                        you became home.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     MEMORIES
+========================================================= -->
+
+<section class="memories">
+
+    <div class="container reveal">
+
+        <p class="small">
+            Our memories
+        </p>
+
+        <h2>
+            Little Pieces Of Us 📸
+        </h2>
+
+        <p>
+
+            Every picture has a memory.
+
+            <br>
+
+            Every memory has a feeling.
+
+            <br>
+
+            And every feeling...
+
+            reminds me of you. ❤️
+
+        </p>
+
+
+        <div class="photo-grid">
+
+
+            <!-- HORIZONTAL 1 -->
+
+            <div
+                class="photo-card horizontal"
+                onclick="openPhoto('1.jpg')">
+
+                <img
+                    src="1.jpg"
+                    alt="Our memory 1">
+
+                <span class="photo-number">
+                    01 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- HORIZONTAL 2 -->
+
+            <div
+                class="photo-card horizontal"
+                onclick="openPhoto('2.jpg')">
+
+                <img
+                    src="2.jpg"
+                    alt="Our memory 2">
+
+                <span class="photo-number">
+                    02 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- HORIZONTAL 3 -->
+
+            <div
+                class="photo-card horizontal"
+                onclick="openPhoto('3.jpg')">
+
+                <img
+                    src="3.jpg"
+                    alt="Our memory 3">
+
+                <span class="photo-number">
+                    03 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- HORIZONTAL 4 -->
+
+            <div
+                class="photo-card horizontal"
+                onclick="openPhoto('4.jpg')">
+
+                <img
+                    src="4.jpg"
+                    alt="Our memory 4">
+
+                <span class="photo-number">
+                    04 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- HORIZONTAL 5 -->
+
+            <div
+                class="photo-card horizontal"
+                onclick="openPhoto('5.jpg')">
+
+                <img
+                    src="5.jpg"
+                    alt="Our memory 5">
+
+                <span class="photo-number">
+                    05 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- HORIZONTAL 6 -->
+
+            <div
+                class="photo-card horizontal"
+                onclick="openPhoto('6.jpg')">
+
+                <img
+                    src="6.jpg"
+                    alt="Our memory 6">
+
+                <span class="photo-number">
+                    06 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- VERTICAL 7 -->
+
+            <div
+                class="photo-card vertical"
+                onclick="openPhoto('7.jpg')">
+
+                <img
+                    src="7.jpg"
+                    alt="Our memory 7">
+
+                <span class="photo-number">
+                    07 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- VERTICAL 8 -->
+
+            <div
+                class="photo-card vertical"
+                onclick="openPhoto('8.jpg')">
+
+                <img
+                    src="8.jpg"
+                    alt="Our memory 8">
+
+                <span class="photo-number">
+                    08 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- VERTICAL 9 -->
+
+            <div
+                class="photo-card vertical"
+                onclick="openPhoto('9.jpg')">
+
+                <img
+                    src="9.jpg"
+                    alt="Our memory 9">
+
+                <span class="photo-number">
+                    09 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- VERTICAL 10 -->
+
+            <div
+                class="photo-card vertical"
+                onclick="openPhoto('10.jpg')">
+
+                <img
+                    src="10.jpg"
+                    alt="Our memory 10">
+
+                <span class="photo-number">
+                    10 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- VERTICAL 11 -->
+
+            <div
+                class="photo-card vertical"
+                onclick="openPhoto('11.jpg')">
+
+                <img
+                    src="11.jpg"
+                    alt="Our memory 11">
+
+                <span class="photo-number">
+                    11 ❤️
+                </span>
+
+            </div>
+
+
+            <!-- VERTICAL 12 -->
+
+            <div
+                class="photo-card vertical"
+                onclick="openPhoto('12.jpg')">
+
+                <img
+                    src="12.jpg"
+                    alt="Our memory 12">
+
+                <span class="photo-number">
+                    12 ❤️
+                </span>
+
+            </div>
+
+
+        </div>
+
+
+        <p
+            style="
+                margin-top:30px;
+                font-size:14px;
+                color:#ffabc7;
+            ">
+
+            Tap any memory to see it ❤️
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     LOVE LETTER
+========================================================= -->
+
+<section
+    class="letter"
+    id="loveLetterSection">
+
+    <div class="container">
+
+        <p class="small">
+            Something from my heart
+        </p>
+
+        <h2>
+            A Letter For You 💌
+        </h2>
+
+
+        <div class="letter-paper">
+
+            <div id="letterText"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     WORLD
+========================================================= -->
+
+<section class="world">
+
+    <div class="container reveal">
+
+        <p class="small">
+            Our dreams
+        </p>
+
+        <h2>
+            Let's Explore The Whole World 🌍
+        </h2>
+
+        <p>
+
+            One day...
+
+            <br>
+
+            just you and me.
+
+            <br><br>
+
+            Two passports.
+
+            One camera.
+
+            And a million stories
+            waiting to happen.
+
+        </p>
+
+
+        <div class="world-map">
+
+            <div class="map-line line1"></div>
+
+            <div class="map-line line2"></div>
+
+            <div class="map-line line3"></div>
+
+            <div class="travel-route"></div>
+
+            <div class="plane">
+                ✈️
+            </div>
+
+            <div class="destination paris">
+                🗼
+            </div>
+
+            <div class="destination switzerland">
+                🏔️
+            </div>
+
+            <div class="destination japan">
+                🗾
+            </div>
+
+            <div class="destination maldives">
+                🏝️
+            </div>
+
+            <div class="destination santorini">
+                🇬🇷
+            </div>
+
+            <div class="destination newyork">
+                🗽
+            </div>
+
+        </div>
+
+
+        <div class="story-grid">
+
+
+            <div class="story-card">
+
+                <div class="story-icon">
+                    🗼
+                </div>
+
+                <h3>
+                    Paris
+                </h3>
+
+                <p>
+                    Hold your hand
+                    beneath the Eiffel Tower.
+                </p>
+
+            </div>
+
+
+            <div class="story-card">
+
+                <div class="story-icon">
+                    🏔️
+                </div>
+
+                <h3>
+                    Switzerland
+                </h3>
+
+                <p>
+                    Snow, mountains
+                    and hot chocolate.
+                </p>
+
+            </div>
+
+
+            <div class="story-card">
+
+                <div class="story-icon">
+                    🗾
+                </div>
+
+                <h3>
+                    Japan
+                </h3>
+
+                <p>
+                    Cherry blossoms
+                    and little adventures.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FUTURE FAMILY
+========================================================= -->
+
+<section class="future">
+
+    <div class="container reveal">
+
+        <p class="small">
+            Our future
+        </p>
+
+        <h2>
+            Our Little Future Family 🥹
+        </h2>
+
+        <p>
+
+            Maybe one day...
+
+            <br><br>
+
+            our little panda family
+            will become a little bigger.
+
+            ❤️
+
+        </p>
+
+
+        <div class="family-stage">
+
+
+            <div class="parent left">
+
+                <span class="panda-eye left"></span>
+
+                <span class="panda-eye right"></span>
+
+                <span class="panda-nose"></span>
+
+                <span class="panda-mouth"></span>
+
+                <span class="panda-belly">
+                    🎀
+                </span>
+
+            </div>
+
+
+            <div class="parent right">
+
+                <span class="panda-eye left"></span>
+
+                <span class="panda-eye right"></span>
+
+                <span class="panda-nose"></span>
+
+                <span class="panda-mouth"></span>
+
+                <span class="panda-belly">
+                    💙
+                </span>
+
+            </div>
+
+
+            <div class="babies">
+
+
+                <div class="baby">
+
+                    <span class="baby-eyes"></span>
+
+                    <span class="baby-heart">
+                        💗
+                    </span>
+
+                </div>
+
+
+                <div class="baby">
+
+                    <span class="baby-eyes"></span>
+
+                    <span class="baby-heart">
+                        💕
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <h2
+            style="
+                font-size:
+                clamp(
+                    30px,
+                    6vw,
+                    60px
+                );
+            ">
+
+            You + Me + Our Little Pandas 🐼🐼
+
+        </h2>
+
+
+        <div class="future-timeline">
+
+
+            <div class="future-box">
+
+                🏡
+
+                <br><br>
+
+                Our little home
+
+            </div>
+
+
+            <div class="future-box">
+
+                👶
+
+                <br><br>
+
+                Tiny little laughs
+
+            </div>
+
+
+            <div class="future-box">
+
+                ✈️
+
+                <br><br>
+
+                Family adventures
+
+            </div>
+
+
+            <div class="future-box">
+
+                ❤️
+
+                <br><br>
+
+                A lifetime together
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     KISS
+========================================================= -->
+
+<section class="kiss">
+
+    <div class="container reveal">
+
+        <p class="small">
+            Just one more thing
+        </p>
+
+        <h2>
+            Come Here, My Love... 💋
+        </h2>
+
+        <p>
+
+            Because every great love story
+            needs a little romance.
+
+        </p>
+
+
+        <div class="kiss-pandas">
+
+
+            <div class="kiss-panda left">
+
+                <span class="panda-eye left"></span>
+
+                <span class="panda-eye right"></span>
+
+                <span class="panda-nose"></span>
+
+                <span class="panda-mouth"></span>
+
+            </div>
+
+
+            <div class="kiss-panda right">
+
+                <span class="panda-eye left"></span>
+
+                <span class="panda-eye right"></span>
+
+                <span class="panda-nose"></span>
+
+                <span class="panda-mouth"></span>
+
+            </div>
+
+
+            <div class="kiss-heart">
+                💋
+            </div>
+
+        </div>
+
+
+        <p>
+
+            One hug from you...
+
+            <br>
+
+            and the entire world
+            disappears.
+
+            ❤️
+
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     PROMISE
+========================================================= -->
+
+<section class="promise">
+
+    <div class="container reveal">
+
+        <div class="promise-card">
+
+            <p class="small">
+                A promise
+            </p>
+
+            <h2>
+                My Promise To You
+            </h2>
+
+            <p>
+
+                I can't promise that life
+                will always be perfect.
+
+                <br><br>
+
+                But I promise...
+
+                <br><br>
+
+                I'll keep choosing you.
+
+            </p>
+
+
+            <div class="promise-grid">
+
+
+                <div class="promise-item">
+                    🌸 I'll make you smile.
+                </div>
+
+
+                <div class="promise-item">
+                    🧸 I'll be your safe place.
+                </div>
+
+
+                <div class="promise-item">
+                    ✈️ I'll explore the world with you.
+                </div>
+
+
+                <div class="promise-item">
+                    ❤️ I'll choose us.
+                </div>
+
+
+                <div class="promise-item">
+                    👶 I'll dream about our future.
+                </div>
+
+
+                <div class="promise-item">
+                    💍 I'll love you through every chapter.
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     FINAL
+========================================================= -->
+
+<section class="final">
+
+    <div class="container reveal">
+
+        <p class="small">
+            Forever?
+        </p>
+
+
+        <div class="ring">
+            💍
+        </div>
+
+
+        <h2>
+            Will You Always
+            Be Mine?
+        </h2>
+
+
+        <p>
+
+            Today.
+
+            <br>
+
+            Tomorrow.
+
+            <br>
+
+            In every city.
+
+            <br>
+
+            On every adventure.
+
+            <br>
+
+            Through every chapter.
+
+            <br><br>
+
+            And hopefully...
+
+            <br>
+
+            for all the tomorrows
+            we haven't lived yet.
+
+            ❤️
+
+        </p>
+
+
+        <div class="buttons">
+
+
+            <button
+                class="yes"
+                onclick="sayYes()">
+
+                YES — FOREVER ❤️
+
+            </button>
+
+
+            <button
+                class="yes"
+                onclick="sayYes()">
+
+                YES — ALWAYS 🥹
+
+            </button>
+
+
+        </div>
+
+
+        <div id="yesMessage">
+
+            <div class="celebrate">
+                SHE SAID YES! 😭❤️
+            </div>
+
+
+            <p>
+
+                Then it's official...
+
+                <br><br>
+
+                You and me.
+
+                <br>
+
+                Our little pandas.
+
+                <br>
+
+                Our future babies.
+
+                <br>
+
+                Our adventures.
+
+                <br>
+
+                Our home.
+
+                <br>
+
+                Our memories.
+
+                <br>
+
+                Our whole world.
+
+                🌍❤️
+
+                <br><br>
+
+                <strong>
+                    OUR FOREVER STARTS HERE.
+                </strong>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================================
+     JAVASCRIPT
+========================================================= -->
+
+<script>
+
+
+/* =========================================================
+   START STORY
+========================================================= */
+
+function startStory() {
+
+    const opening =
+        document.getElementById(
+            "opening"
+        );
+
+
+    opening.classList.add(
+        "hide"
+    );
+
+
+    document.body.classList.remove(
+        "locked"
+    );
+
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+
+    music.volume = .65;
+
+
+    music.play()
+        .then(function() {
+
+            playing = true;
+
+            document.getElementById(
+                "musicButton"
+            ).innerText =
+                "🎵 Playing Our Song ❤️";
+
+        })
+        .catch(function() {
+
+            document.getElementById(
+                "musicButton"
+            ).innerText =
+                "🎵 Tap For Music";
+
+        });
+
+}
+
+
+/* =========================================================
+   MUSIC
+========================================================= */
+
+let playing = false;
+
+
+function toggleMusic() {
+
+    const music =
+        document.getElementById(
+            "music"
+        );
+
+
+    const button =
+        document.getElementById(
+            "musicButton"
+        );
+
+
+    if (!playing) {
+
+        music.play()
+            .then(function() {
+
+                playing = true;
+
+                button.innerText =
+                    "🎵 Playing Our Song ❤️";
+
+            })
+            .catch(function() {
+
+                button.innerText =
+                    "🎵 Music unavailable";
+
+            });
+
+    }
+
+    else {
+
+        music.pause();
+
+        playing = false;
+
+        button.innerText =
+            "🎵 Our Song";
+    }
+
+}
+
+
+/* =========================================================
+   STARS
+========================================================= */
+
+function createStar() {
+
+    const star =
+        document.createElement(
+            "div"
+        );
+
+
+    star.className =
+        "star";
+
+
+    star.style.left =
+        Math.random() *
+        100 +
+        "vw";
+
+
+    star.style.animationDuration =
+        (
+            7 +
+            Math.random() * 13
+        ) +
+        "s";
+
+
+    star.style.animationDelay =
+        Math.random() * 5 +
+        "s";
+
+
+    document.body.appendChild(
+        star
+    );
+
+
+    setTimeout(
+        function() {
+
+            star.remove();
+
+        },
+        22000
+    );
+
+}
+
+
+for (
+    let i = 0;
+    i < 100;
+    i++
+) {
+
+    createStar();
+
+}
+
+
+setInterval(
+    createStar,
+    400
+);
+
+
+/* =========================================================
+   FLOATING HEARTS
+========================================================= */
+
+const heartList = [
+
+    "❤️",
+
+    "💕",
+
+    "💗",
+
+    "💖",
+
+    "💘",
+
+    "💝",
+
+    "🌸",
+
+    "✨"
+
+];
+
+
+function createHeart() {
+
+    const heart =
+        document.createElement(
+            "div"
+        );
+
+
+    heart.className =
+        "floating-heart";
+
+
+    heart.innerText =
+        heartList[
+            Math.floor(
+                Math.random() *
+                heartList.length
+            )
+        ];
+
+
+    heart.style.left =
+        Math.random() *
+        100 +
+        "vw";
+
+
+    heart.style.fontSize =
+        (
+            15 +
+            Math.random() * 25
+        ) +
+        "px";
+
+
+    heart.style.animationDuration =
+        (
+            5 +
+            Math.random() * 6
+        ) +
+        "s";
+
+
+    document.body.appendChild(
+        heart
+    );
+
+
+    setTimeout(
+        function() {
+
+            heart.remove();
+
+        },
+        12000
+    );
+
+}
+
+
+setInterval(
+    createHeart,
+    700
+);
+
+
+/* =========================================================
+   PHOTO VIEWER
+========================================================= */
+
+function openPhoto(src) {
+
+    const viewer =
+        document.getElementById(
+            "photoViewer"
+        );
+
+
+    const image =
+        document.getElementById(
+            "viewerImage"
+        );
+
+
+    image.src = src;
+
+
+    viewer.style.display =
+        "flex";
+
+
+    document.body.classList.add(
+        "locked"
+    );
+
+}
+
+
+function closePhoto() {
+
+    const viewer =
+        document.getElementById(
+            "photoViewer"
+        );
+
+
+    viewer.style.display =
+        "none";
+
+
+    document.body.classList.remove(
+        "locked"
+    );
+
+}
+
+
+/* =========================================================
+   LOVE LETTER
+========================================================= */
+
+const loveLetter = `My Beautiful Love ❤️
+
+If you are reading this,
+please stop for a second.
+
+Look at yourself.
+
+Because somehow,
+that beautiful girl became
+one of the most important
+people in my world.
+
+I don't know exactly when
+it happened.
+
+Maybe it was one conversation.
+
+Maybe it was one smile.
+
+Maybe it was one tiny moment
+that neither of us realized
+would become so important.
+
+But somewhere along the way...
+
+I fell for you.
+
+And now...
+
+I can't imagine my favorite
+memories without you in them.
+
+I want the silly moments.
+
+I want the random conversations.
+
+I want the late-night talks.
+
+I want the adventures.
+
+I want the photographs.
+
+I want the airport hugs.
+
+I want the road trips.
+
+I want getting lost together.
+
+I want watching sunsets together.
+
+I want exploring countries
+we have never seen.
+
+I want us standing somewhere
+beautiful and saying...
+
+"We actually made it here."
+
+I want to see the world with you.
+
+Paris.
+
+Switzerland.
+
+Japan.
+
+Maldives.
+
+Greece.
+
+New York.
+
+And every little place
+between them.
+
+But more than that...
+
+I want to build a little world
+with you.
+
+A little home.
+
+A little family.
+
+Maybe someday...
+
+two silly little panda babies
+running around our house.
+
+And us looking at each other
+and laughing because we somehow
+created this beautiful little life.
+
+I want those ordinary mornings.
+
+I want sleepy hugs.
+
+I want cooking together.
+
+I want movie nights.
+
+I want birthdays.
+
+I want celebrations.
+
+I want difficult days too.
+
+Because loving someone isn't
+just about the perfect days.
+
+It's about choosing each other
+when life isn't perfect.
+
+So if I could ask life
+for one thing...
+
+It wouldn't be money.
+
+It wouldn't be fame.
+
+It wouldn't be anything huge.
+
+I'd simply ask for more time
+with you.
+
+More memories.
+
+More adventures.
+
+More laughter.
+
+More hugs.
+
+More photographs.
+
+More sunsets.
+
+More "I love you".
+
+More us.
+
+Because if this is a story...
+
+I don't want it to end.
+
+I want another chapter.
+
+And another.
+
+And another.
+
+Until one day we look back
+and realize...
+
+we lived an entire lifetime
+of beautiful memories together.
+
+You are my favorite person.
+
+My favorite adventure.
+
+My favorite place.
+
+And hopefully...
+
+my forever.
+
+Happy Girlfriend's Day,
+my love.
+
+I love you. ❤️`;
+
+
+let letterIndex = 0;
+
+let letterStarted = false;
+
+
+function typeLetter() {
+
+    const letterElement =
+        document.getElementById(
+            "letterText"
+        );
+
+
+    if (
+        letterIndex <
+        loveLetter.length
+    ) {
+
+        letterElement.textContent +=
+            loveLetter.charAt(
+                letterIndex
+            );
+
+
+        letterIndex++;
+
+
+        setTimeout(
+            typeLetter,
+            22
+        );
+
+    }
+
+}
+
+
+/* =========================================================
+   LETTER OBSERVER
+========================================================= */
+
+const letterSection =
+    document.getElementById(
+        "loveLetterSection"
+    );
+
+
+const letterObserver =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (
+                        entry.isIntersecting &&
+                        !letterStarted
+                    ) {
+
+                        letterStarted = true;
+
+                        typeLetter();
+
+                        letterObserver.unobserve(
+                            letterSection
+                        );
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold: .15
+        }
+
+    );
+
+
+letterObserver.observe(
+    letterSection
+);
+
+
+/* =========================================================
+   GENERAL REVEAL
+========================================================= */
+
+const revealElements =
+    document.querySelectorAll(
+        ".reveal"
+    );
+
+
+const revealObserver =
+    new IntersectionObserver(
+
+        function(entries) {
+
+            entries.forEach(
+                function(entry) {
+
+                    if (
+                        entry.isIntersecting
+                    ) {
+
+                        entry.target
+                            .classList
+                            .add("show");
+
+                    }
+
+                }
+            );
+
+        },
+
+        {
+            threshold: .12
+        }
+
+    );
+
+
+revealElements.forEach(
+    function(element) {
+
+        revealObserver.observe(
+            element
+        );
+
+    }
+);
+
+
+/* =========================================================
+   YES BUTTON
+========================================================= */
+
+function sayYes() {
+
+    const message =
+        document.getElementById(
+            "yesMessage"
+        );
+
+
+    message.style.display =
+        "block";
+
+
+    for (
+        let i = 0;
+        i < 150;
+        i++
+    ) {
+
+        setTimeout(
+            createBurst,
+            i * 20
+        );
+
+    }
+
+
+    for (
+        let i = 0;
+        i < 60;
+        i++
+    ) {
+
+        setTimeout(
+            createHeart,
+            i * 40
+        );
+
+    }
+
+
+    setTimeout(
+        function() {
+
+            message.scrollIntoView({
+
+                behavior:
+                    "smooth",
+
+                block:
+                    "center"
+
+            });
+
+        },
+        300
+    );
+
+}
+
+
+/* =========================================================
+   HEART BURST
+========================================================= */
+
+function createBurst() {
+
+    const burst =
+        document.createElement(
+            "div"
+        );
+
+
+    burst.innerText =
+        heartList[
+            Math.floor(
+                Math.random() *
+                heartList.length
+            )
+        ];
+
+
+    burst.style.position =
+        "fixed";
+
+
+    burst.style.left =
+        "50%";
+
+
+    burst.style.top =
+        "50%";
+
+
+    burst.style.zIndex =
+        "100000";
+
+
+    burst.style.fontSize =
+        (
+            20 +
+            Math.random() * 25
+        ) +
+        "px";
+
+
+    burst.style.pointerEvents =
+        "none";
+
+
+    const angle =
+        Math.random() *
+        Math.PI *
+        2;
+
+
+    const distance =
+        150 +
+        Math.random() * 500;
+
+
+    burst.animate(
+
+        [
+
+            {
+
+                transform:
+                    "translate(-50%,-50%) scale(.2)",
+
+                opacity: 1
+
+            },
+
+            {
+
+                transform:
+                    `translate(
+                        calc(-50% + ${Math.cos(angle) * distance}px),
+                        calc(-50% + ${Math.sin(angle) * distance}px)
+                    )
+                    scale(1.5)`,
+
+                opacity: 0
+
+            }
+
+        ],
+
+        {
+
+            duration: 1500,
+
+            easing:
+                "ease-out"
+
+        }
+
+    );
+
+
+    document.body.appendChild(
+        burst
+    );
+
+
+    setTimeout(
+        function() {
+
+            burst.remove();
+
+        },
+        1600
+    );
+
+}
+
+
+/* =========================================================
+   CLICK SPARKLES
+========================================================= */
+
+document.addEventListener(
+    "click",
+    function(event) {
+
+        for (
+            let i = 0;
+            i < 5;
+            i++
+        ) {
+
+            const sparkle =
+                document.createElement(
+                    "div"
+                );
+
+
+            sparkle.innerText =
+                "✨";
+
+
+            sparkle.style.position =
+                "fixed";
+
+
+            sparkle.style.left =
+                event.clientX +
+                "px";
+
+
+            sparkle.style.top =
+                event.clientY +
+                "px";
+
+
+            sparkle.style.zIndex =
+                "100000";
+
+
+            sparkle.style.pointerEvents =
+                "none";
+
+
+            const angle =
+                Math.random() *
+                Math.PI *
+                2;
+
+
+            const distance =
+                20 +
+                Math.random() * 60;
+
+
+            sparkle.animate(
+
+                [
+
+                    {
+
+                        transform:
+                            "translate(0,0) scale(1)",
+
+                        opacity: 1
+
+                    },
+
+                    {
+
+                        transform:
+                            `translate(
+                                ${Math.cos(angle) * distance}px,
+                                ${Math.sin(angle) * distance}px
+                            )
+                            scale(0)`,
+
+                        opacity: 0
+
+                    }
+
+                ],
+
+                {
+
+                    duration: 700,
+
+                    easing:
+                        "ease-out"
+
+                }
+
+            );
+
+
+            document.body.appendChild(
+                sparkle
+            );
+
+
+            setTimeout(
+                function() {
+
+                    sparkle.remove();
+
+                },
+                750
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   ESC KEY CLOSE PHOTO
+========================================================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (
+            event.key === "Escape"
+        ) {
+
+            closePhoto();
+
+        }
+
+    }
+);
+
+
+</script>
+
+</body>
+
+</html>
+
